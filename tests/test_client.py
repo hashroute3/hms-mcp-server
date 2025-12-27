@@ -78,7 +78,12 @@ def test_qualify_db():
     "exc, kind, text",
     [
         (NoSuchObjectException(message="t not found"), NotFoundError, "t not found"),
-        (UnknownDBException(message="no db"), NotFoundError, "no db"),
+        (UnknownDBException(message="db does not exist"), NotFoundError, "db does not exist"),
+        (
+            NoSuchObjectException(message="mcp_live_missing"),
+            NotFoundError,
+            "Not found: mcp_live_missing",
+        ),
         (MetaException(message="boom"), MetastoreError, "Metastore error: boom"),
         (InvalidInputException(message="bad"), MetastoreError, "rejected the request: bad"),
         (

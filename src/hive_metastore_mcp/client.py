@@ -140,7 +140,11 @@ class Metastore:
 def translate(exc: Exception, endpoint: Endpoint, timeout: float) -> Exception:
     """Map a Thrift or socket exception onto a MetastoreError with a useful message."""
     if isinstance(exc, (NoSuchObjectException, UnknownDBException, UnknownTableException)):
-        return NotFoundError(_message(exc) or "Not found")
+        message = _message(exc)
+        # Some metastores (Hive 3.1 for databases) send only the bare name.
+        if "not found" not in message.lower() and "does not exist" not in message.lower():
+            message = f"Not found: {message}" if message else "Not found"
+        return NotFoundError(message)
     if isinstance(exc, TApplicationException):
         if exc.type == TApplicationException.UNKNOWN_METHOD:
             return UnsupportedError(
