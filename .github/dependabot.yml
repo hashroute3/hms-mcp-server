@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the pinned action commits current. Python dependencies are left
+  # out: CI installs the newest mcp and thrift releases on every run, and the
+  # weekly schedule catches a release that breaks the server.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
