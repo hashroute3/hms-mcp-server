@@ -1,5 +1,9 @@
 # hive-metastore-mcp
 
+[![CI](https://github.com/hashroute3/hms-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/hashroute3/hms-mcp-server/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/hive-metastore-mcp)](https://pypi.org/project/hive-metastore-mcp/)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/hashroute3/hms-mcp-server/badge)](https://scorecard.dev/viewer/?uri=github.com/hashroute3/hms-mcp-server)
+
 A read-only [Model Context Protocol](https://modelcontextprotocol.io) server for
 the Apache Hive Metastore (HMS), the catalog behind Spark, Trino, Hive, Impala
 and Flink.
