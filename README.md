@@ -179,6 +179,16 @@ versions apply whichever engine owns the tables.
 - Reading Iceberg, Delta or Hudi metadata files from storage. The server
   reports what the metastore knows and where the real metadata lives.
 
+## MCP conformance
+
+CI runs the official [MCP conformance suite](https://github.com/modelcontextprotocol/conformance)
+against the server over streamable HTTP (spec version 2025-11-25):
+initialize, session lifecycle, ping, `tools/list`, `resources/list`,
+`prompts/list`, multiple SSE streams and DNS rebinding protection. The other
+scenarios exercise the suite's own fixture tools, prompts and resources
+(`test_image`, `test_prompt_with_arguments` and so on), so they do not apply
+to this server. Run it locally with `scripts/conformance.sh` (needs Node.js).
+
 ## Development
 
 ```sh
@@ -186,6 +196,7 @@ uv sync
 uv run pytest                          # unit tests; live tests skip
 uv run ruff check . && uv run ruff format --check .
 scripts/live_test.sh 3.1.3 4.0.1 4.2.1 # live tests in Docker on port 19083
+scripts/conformance.sh                 # MCP conformance suite (needs Node.js)
 ```
 
 `scripts/generate_thrift.sh` regenerates `src/hive_metastore_mcp/thrift_gen`

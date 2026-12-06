@@ -6,7 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-06-15
+### Added
+
+- CI runs the MCP conformance suite (`scripts/conformance.sh`).
+
+## [0.1.0] - 2026-12-06
 
 ### Added
 
