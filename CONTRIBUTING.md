@@ -56,3 +56,11 @@ them. To move to a newer Hive IDL, replace `thrift/hive_metastore.thrift` with
 the file from the Apache Hive release, update the version in
 `scripts/thrift_header.txt`, `scripts/generate_thrift.sh` and `NOTICE`, and
 run `scripts/generate_thrift.sh` (it needs Docker).
+
+## Releases
+
+The maintainer bumps the version in `pyproject.toml` and both versions in
+`server.json`, dates the CHANGELOG entry, and pushes a `vX.Y.Z` tag. The release
+workflow checks that the versions match, builds the package, publishes it to
+PyPI through trusted publishing, creates a GitHub release whose files are signed
+with Sigstore, and publishes `server.json` to the MCP Registry.
