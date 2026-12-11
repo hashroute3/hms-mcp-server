@@ -28,6 +28,16 @@ pip install hive-metastore-mcp       # or install it
 Python 3.10 or newer. The only runtime dependencies are the `mcp` SDK and the
 `thrift` runtime; the metastore bindings ship with the package.
 
+### Docker
+
+```sh
+docker build -t hive-metastore-mcp .
+docker run -i --rm -e HMS_URI=thrift://host.docker.internal:9083 hive-metastore-mcp
+```
+
+The image runs the server over stdio as a non-root user. Use
+`host.docker.internal` to reach a metastore on the host machine.
+
 ## Configure
 
 | Variable | Default | Meaning |
